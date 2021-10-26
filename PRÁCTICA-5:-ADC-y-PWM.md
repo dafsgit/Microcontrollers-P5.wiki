@@ -1,0 +1,102 @@
+# **Resumen**
+
+
+# **Conceptos básicos**
+### _Lenguaje de programación C_
+Lenguaje de medio nivel que dispone de las estructuras típicas de los lenguajes de alto nivel pero, a su vez, dispone de construcciones del lenguaje que permiten un control a bajo nivel. Con el se desarrollan tanto aplicaciones como sistemas operativos a la vez que forma la base de otros lenguajes más actuales como Java, C++ o C#. 
+
+
+# **Materiales**
+ 1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
+
+ 2) PIC18F4550: circuito integrado programable capaz de realizar y controlar tareas programadas. 8 Bits, 48 MHz, 32 KB, 2 KB, 40 pines.
+
+ 3) 
+
+ 4) 
+
+ 5) 
+
+# **Descripción**
+El propósito de esta práctica es controlar la intensidad de iluminación de un LED usando timers e interrupciones.
+Se utilizó un potenciómetro para regular el porcentaje de iluminación deseado. Por este motivo, el pin RA0 del PIC18F4550 se asignó como entrada y el pin RC1 como salida, pues por ahí saldrá la señal PWM al LED. Para delimitar el funcionamiento de la señal PWM se utilizó Timer 2 del microcontrolador. Se utilizó el ADC para convertir el voltaje analógico que entrega el potenciómetro a un número del 0 a 1023, gracias a esta conversión, se puede escalar este dato a un número entendible para el valor del duty cycle de la señal PWM. El convertidor analógico-digital tiene asociada una interrupción para cuando termina una conversión, por lo que el programa se basó en ello para desencadenar las acciones siguientes.
+
+### _¿Cómo lo hace?_
+Lo primero es configurar la interrupción del ADC: limpiar la Interrupt Flag y encender su Interrupt Enable. También hay que configurar el modo de trabajo del PWM y el pin por donde saldrá, que elegimos como RC1. De todo esto se encarga la siguiente función, que a su vez contiene la inicialización de todos los componentes necesarios. También se mostrará el valor de la conversión del ADC en un LCD 16x2.
+```
+void SYSTEM_Initialize(void){
+    INTERRUPT_Initialize();
+    PIN_MANAGER_Initialize();
+    OSCILLATOR_Initialize();
+    XLCD_Initialize();
+    ADC_Initialize();
+    PWM2_Initialize();
+    TMR2_Initialize();
+}
+```
+Se debe encender el Global Interrupt Enable y hay que hacer lo mismo con el Peripheral Interrupt Enable, pues el Timer 2 y el ADC son considerados como periféricos. La configuración del PWM mencionada anteriormente se encarga de limpiar la Interrupt Flag del timer y encender su Enable individual, así como indicar el nivel de prescaler (1:4) y postscaler (1:1) que se estará utilizando.
+```
+INTCONbits.GIE = 1;
+INTCONbits.PEIE = 1;	
+```
+Con ayuda de algunas funciones ya hechas para el LCD, se indica en el primer renglón que lo que se imprimirá será el valor de conversión de voltaje del ADC.
+```
+while(BusyXLCD());
+putrsXLCD("**ADC Value**");
+```
+Se inicializa el valor del duty cycle de la señal en un valor intermedio para iniciar la emisión de voltaje y que el LED funcione. También se configura el valor máximo al que el timer 2 va a contar en el registro `PR2`, esto para definir la frecuencia de la señal PWM. Se inicia la primera conversión del ADC con una función ya definida que recibe el número del canal por el que se manda el valor analógico a convertir; ya que el potenciómetro estará conectado a RA0, el número de canal enviado es 0 porque este canal está multiplexado con este pin.
+```
+PWM2_LoadDutyValue(100);
+PR2 = 49;
+ADC_StartConversion(0);
+```
+El ADC está programado como interrupción; cuando termine una conversión, su Interrupt Flag se pondrá en ALTO y desencadenará la rutina de interrupción.
+```
+void ADC_ISR(void){
+    ADC_Value = ADC_GetConversionResult();
+    
+    //set user's flag to continue processing in while loop
+    ADC_Flag = 1; 
+    
+}
+```
+Esta función indica que la variable `ADC_Value` toma como valor el resultado de la conversión e indica por otra bandera al ciclo infinito del main que imprima el valor actualizado del ADC. Esto se realiza limpiando primero la bandera, construyendo un buffer con el valor actual, situando el cursor del LCD en la segunda fila e imprimiendo el buffer con ayuda de las funciones de la librería. Después, se calcula el nuevo valor del duty cycle de la señal PWM con una fórmula y se carga con ayuda de otra función. Al terminar este procedimiento, se inicia una nueva conversión para actualizar continuamente los valores.
+```
+while (1)
+    {
+        if(ADC_Flag == 1)
+        {
+            ADC_Flag = 0;
+            sprintf(ADC_Buffer, "%d    ", ADC_Value);
+            //
+            while(BusyXLCD());
+            SetDDRamAddr(0x40);
+            //
+            while(BusyXLCD());
+            putsXLCD((unsigned char *) ADC_Buffer);
+            
+            duty = (int)(20+(ADC_Value/5.75));
+            PWM2_LoadDutyValue(duty);
+            
+            ADC_StartConversion(0);
+        }
+        
+    }
+```
+
+# **Resultados**
+El programa se editó en _MPLAB X IDE_ y se programó en lenguaje C. Sin embargo, se utilizó el software de simulación _Proteus 8 Professional_ para visualizarlo y comprobar su correcto funcionamiento antes de armarlo en físico. Esto gracias a que en _Proteus_ se puede simular el LCD y observar la señal PWM, ya que posee las librerías de este componente.
+
+Para armar el circuito completo se utilizó el PIC18F4550, un potenciómetro, un LCD 16x2, un LED, una resistencia de 330 ohms y la representación de una fuente de voltaje de 5V para simular la señal en ALTO. También se puede añadir un osciloscopio para monitorear el comportamiento y frecuencia de la señal PWM que está en contacto con el LED.
+
+El esquemático del circuito se ve así:
+
+![](https://github.com/dafsgit/Microcontrollers-P5/blob/main/images/circuito.png)
+
+Una vez que se verificó que la frecuencia fuera la correcta para la señal PWM que se manda al LED, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 (o el programador universal que se encuentra en el laboratorio) y MPLAB X IPE.
+
+El funcionamiento del circuito se puede ver al dar clic AQUÍ*******. En el vídeo se puede ver el cambio de valor del ADC en el LCD, así como la señal PWM con distintos valores de duty cycle el osciloscopio, representando cada conversión del ADC según el valor que indique el potenciómetro.
+
+# **Conclusiones**
+
+
