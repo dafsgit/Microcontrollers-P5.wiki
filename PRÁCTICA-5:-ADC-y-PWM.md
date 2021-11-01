@@ -95,7 +95,7 @@ El esquemático del circuito se ve así:
 
 Una vez que se verificó que la frecuencia fuera la correcta para la señal PWM que se manda al LED, el circuito se armó en físico, programando el PIC18F4550 con ayuda del Pickit 3 (o el programador universal que se encuentra en el laboratorio) y MPLAB X IPE.
 
-El funcionamiento del circuito se puede ver al dar clic AQUÍ*******. En el vídeo se puede ver el cambio de valor del ADC en el LCD, así como la señal PWM con distintos valores de duty cycle el osciloscopio, representando cada conversión del ADC según el valor que indique el potenciómetro.
+El funcionamiento del circuito se puede ver al dar clic [AQUÍ](https://youtu.be/bpSHIt6mQos). En el vídeo se puede ver el cambio de valor del ADC en el LCD, así como la señal PWM con distintos valores de duty cycle el osciloscopio, representando cada conversión del ADC según el valor que indique el potenciómetro.
 
 # **Conclusiones**
 
