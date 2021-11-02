@@ -1,21 +1,34 @@
 # **Resumen**
+En esta quinta práctica de laboratorio se desarrolló un sistema basado en microcontrolador que nos permitía tomar una lectura de una potenciómetro conectado a una de las entradas ADC y ser usado para controlar la salida de PWM conectado a un LED. Esto con el objetivo de hacer uso de los registros de configuración del ADC y PWM, así como coninuar practicando el uso de interrupciones para atender las tareas del microcontrolador.
+
+Al girar la perilla del potenciómetro se modificaría el potencial que entrega a la terminal del ADC del PIC. El potencial es convertido en un código de 0 a 1023. El valor que se ha tomado del potenciómetro, es mostrado en el LCD. El código se emplea para controlar el ciclo de trabajo de una salida PWM a 10KHz, en la que se conecta un led. Se debe de observar como la intensidad del led var ́ıa de acuerdo al ciclo de trabajo de la se ̃nal PWM.
+
+Fue utilizado el software MPLAB X IDE para programar este sistema escrito en lenguaje C. Posteriormente se comprobó el funcionamiento en el software de simulación Proteus para finalmente implementarlo de manera física.
 
 
 # **Conceptos básicos**
 ### _Lenguaje de programación C_
 Lenguaje de medio nivel que dispone de las estructuras típicas de los lenguajes de alto nivel pero, a su vez, dispone de construcciones del lenguaje que permiten un control a bajo nivel. Con el se desarrollan tanto aplicaciones como sistemas operativos a la vez que forma la base de otros lenguajes más actuales como Java, C++ o C#. 
 
+### _ADC_
+El conversor analógico-digital es una parte del microcontrolador que permite convertir un voltaje analógico externo en un número, con el que podemos operar.
+
+### _PWM_
+La modulación por ancho de pulsos de una señal o fuente de energía es una técnica en la que se modifica el ciclo de trabajo de una señal periódica, ya sea para transmitir información a través de un canal de comunicaciones o para controlar la cantidad de energía que se envía a una carga.
+
+### _Interrupciones_
+Eventos que hacen que el microcontrolador PIC deje de realizar la tarea actual y pase a efectuar otra actividad.  Las interrupciones permiten que un solo microcontrolador ejecute varias tareas (no exactamente al mismo tiempo) dependiendo del evento que desencadene la interrupción.
 
 # **Materiales**
  1) Protoboard: tablero con orificios conectados eléctricamente entre sí en el interior, sirve para el armado de circuitos debido a que se pueden conectar componentes eléctricos y cables.
 
  2) PIC18F4550: circuito integrado programable capaz de realizar y controlar tareas programadas. 8 Bits, 48 MHz, 32 KB, 2 KB, 40 pines.
 
- 3) 
+ 3) Potenciómetro: Componente resistivo que al manipularlo entrega un distinto nivel a la salida (mayor o menor). Se comporta como un divisor de tensión.
 
- 4) 
+ 4) LCD 16x2: Un LCD (Liquid Crystal Display), pantalla de cristal líquido, es una herramientas utilizada para desplegar información sobre una pantalla a través caracteres formados por pixeles. El tipo de LCD 16x2 utilizado permite desplegar 16 caracteres en cada una de las 2 filas que contiene el display.
 
- 5) 
+ 5) Led: Diodo Emisor de luz.
 
 # **Descripción**
 El propósito de esta práctica es controlar la intensidad de iluminación de un LED usando timers e interrupciones.
@@ -98,5 +111,6 @@ Una vez que se verificó que la frecuencia fuera la correcta para la señal PWM 
 El funcionamiento del circuito se puede ver al dar clic [AQUÍ](https://youtu.be/bpSHIt6mQos). En el vídeo se puede ver el cambio de valor del ADC en el LCD, así como la señal PWM con distintos valores de duty cycle el osciloscopio, representando cada conversión del ADC según el valor que indique el potenciómetro.
 
 # **Conclusiones**
+En esta ocasión tuvimos la oportunidad de ver la importancias que presentan algunos de los dispositivos que nos permiten tener una variable manipulable por el usuario, en este caso el potenciómetro, con el cuál pudimos determinar la tensión entregada al led y pudimos visualizarlo de una manera bastante gráfica a través del número proporcionado por el LCD y cómo se modificaba el ancho de pulso de la señal vista en el osciloscopio. 
 
 
