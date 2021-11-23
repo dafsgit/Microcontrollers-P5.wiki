@@ -1,7 +1,7 @@
 # **Resumen**
-En esta quinta práctica de laboratorio se desarrolló un sistema basado en microcontrolador que nos permitía tomar una lectura de una potenciómetro conectado a una de las entradas ADC y ser usado para controlar la salida de PWM conectado a un LED. Esto con el objetivo de hacer uso de los registros de configuración del ADC y PWM, así como coninuar practicando el uso de interrupciones para atender las tareas del microcontrolador.
+En esta quinta práctica de laboratorio se desarrolló un sistema basado en microcontrolador que nos permitía tomar una lectura de un potenciómetro conectado a una de las entradas ADC y ser utilizado para controlar la salida de PWM conectado a un LED. Esto con el objetivo de hacer uso de los registros de configuración del ADC y PWM, así como continuar practicando el uso de interrupciones para atender las tareas del microcontrolador.
 
-Al girar la perilla del potenciómetro se modificaría el potencial que entrega a la terminal del ADC del PIC. El potencial es convertido en un código de 0 a 1023. El valor que se ha tomado del potenciómetro, es mostrado en el LCD. El código se emplea para controlar el ciclo de trabajo de una salida PWM a 10KHz, en la que se conecta un led. Se debe de observar como la intensidad del led var ́ıa de acuerdo al ciclo de trabajo de la se ̃nal PWM.
+Al girar la perilla del potenciómetro se modificaría el potencial que entrega a la terminal del ADC del PIC. El potencial es convertido en un código de 0 a 1023. El valor que se ha tomado del potenciómetro, es mostrado en el LCD. El código se emplea para controlar el ciclo de trabajo de una salida PWM a 10KHz, en la que se conecta un led. Se debe de observar como la intensidad del led varía de acuerdo al ciclo de trabajo de la señal PWM.
 
 Fue utilizado el software MPLAB X IDE para programar este sistema escrito en lenguaje C. Posteriormente se comprobó el funcionamiento en el software de simulación Proteus para finalmente implementarlo de manera física.
 
@@ -111,6 +111,10 @@ Una vez que se verificó que la frecuencia fuera la correcta para la señal PWM 
 El funcionamiento del circuito se puede ver al dar clic [AQUÍ](https://youtu.be/bpSHIt6mQos). En el vídeo se puede ver el cambio de valor del ADC en el LCD, así como la señal PWM con distintos valores de duty cycle el osciloscopio, representando cada conversión del ADC según el valor que indique el potenciómetro.
 
 # **Conclusiones**
-En esta ocasión tuvimos la oportunidad de ver la importancias que presentan algunos de los dispositivos que nos permiten tener una variable manipulable por el usuario, en este caso el potenciómetro, con el cuál pudimos determinar la tensión entregada al led y pudimos visualizarlo de una manera bastante gráfica a través del número proporcionado por el LCD y cómo se modificaba el ancho de pulso de la señal vista en el osciloscopio. 
+En esta ocasión tuvimos la oportunidad de ver la importancia que presentan algunos de los dispositivos que nos permiten tener una variable manipulable por el usuario, en este caso el potenciómetro, con el cuál pudimos determinar la tensión entregada al led y pudimos visualizarlo de una manera bastante gráfica a través del número proporcionado por el LCD y cómo se modificaba el ancho de pulso de la señal vista en el osciloscopio. 
+
+Entre las "dificultades" físicas con las que nos encontramos fue la necesidad de agregar un potenciómetro que proporcionara un correcto voltaje al lcd de forma que los caracteres se pudieran visualizar correctamente.
+
+La implementación de prácticas anteriores fue de ayuda para desarrollar algunas de las funciones de esta entrega, entre ellos el uso de interrupciones, las cuáles siempre conllevan cierta complejidad pero nos permite que nuestro sistema trabaje de mejor manera.
 
 
